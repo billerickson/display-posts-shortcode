@@ -2,7 +2,7 @@
 Contributors: billerickson
 Tags: shortcode, pages, posts, page, query, display, list
 Requires at least: 3.0
-Tested up to: 7.0
+Tested up to: 7.2
 Stable tag: 3.1.3
 
 Add a listing of content on your website using a simple shortcode. Filter the results by category, author, and more.

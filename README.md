@@ -3,7 +3,7 @@
 **Contributors:** billerickson<br>
 **Tags:** shortcode, pages, posts, page, query, display, list<br>
 **Requires at least:** 3.0<br>
-**Tested up to:** 7.0<br>
+**Tested up to:** 7.2<br>
 **Stable tag:** 3.1.3<br>
 **License:** GPLv2 or later<br>
 **License URI:** http://www.gnu.org/licenses/gpl-2.0.html
