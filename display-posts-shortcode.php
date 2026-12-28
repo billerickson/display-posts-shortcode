@@ -873,7 +873,8 @@ function be_dps_survey_admin_notice() {
 						event.preventDefault();
 					}
 					$.post( ajaxurl, {
-						action: 'display_posts_survey_dismiss'
+						action: 'display_posts_survey_dismiss',
+						nonce: '<?php echo esc_js( wp_create_nonce( 'display_posts_survey_dismiss' ) ); ?>'
 					} );
 					$( '.display-posts-survey-notice' ).remove();
 				} );
@@ -887,6 +888,14 @@ function be_dps_survey_admin_notice() {
  * Dismiss the admin notice.
  */
 function be_dps_survey_dismiss() {
+
+	if ( ! is_super_admin() && ! current_user_can( 'manage_options' ) ) {
+		return;
+	}
+
+	if ( ! isset( $_REQUEST['nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_REQUEST['nonce'] ) ), 'display_posts_survey_dismiss' ) ) {
+		return;
+	}
 
 	$survey              = get_option( 'display_posts_survey_2', array() );
 	$survey['time']      = time();
