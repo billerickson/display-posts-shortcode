@@ -2,6 +2,9 @@
 All notable changes to this project will be documented in this file, formatted via [this recommendation](http://keepachangelog.com/).
 
 ### [Unreleased]
+#### Added
+- Add `display_posts_shortcode_query_results` to filter the query results before displaying posts, props @turbodb, see #249
+
 #### Fixed
 - Stop leaking excerpts of password-protected posts when `excerpt_length`, `excerpt_more`, or `excerpt_more_link` is set, by falling back to `get_the_excerpt()` which returns the protected-post notice, props Restu Zuhur
 
