@@ -7,6 +7,7 @@ All notable changes to this project will be documented in this file, formatted v
 
 #### Fixed
 - Stop leaking excerpts of password-protected posts when `excerpt_length`, `excerpt_more`, or `excerpt_more_link` is set, by falling back to `get_the_excerpt()` which returns the protected-post notice, props Restu Zuhur
+- Restrict `post_status` to public statuses plus `private` (restricted by core via `perm=readable`), `post_type` to public post types, and taxonomy/`tax_term` queries and `category_display` to public taxonomies, preventing disclosure of unpublished or internal content
 
 #### Removed
 - Remove the unused survey admin notice and its `display_posts_survey_dismiss` AJAX handler entirely, eliminating the missing-authorization issue in that handler, props Restu Zuhur

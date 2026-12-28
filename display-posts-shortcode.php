@@ -125,6 +125,9 @@ function be_display_posts_shortcode( $atts ) {
 	$author_id             = (int) $atts['author_id'];
 	$category              = sanitize_text_field( $atts['category'] );
 	$category_display      = 'true' === $atts['category_display'] ? 'category' : sanitize_text_field( $atts['category_display'] );
+	if ( $category_display && ! in_array( $category_display, get_taxonomies( array( 'public' => true ) ), true ) ) {
+		$category_display = false;
+	}
 	$category_id           = (int) $atts['category_id'];
 	$category_label        = sanitize_text_field( $atts['category_label'] );
 	$content_class         = array_map( 'sanitize_html_class', explode( ' ', $atts['content_class'] ) );
@@ -204,7 +207,10 @@ function be_display_posts_shortcode( $atts ) {
 		$args['orderby'] = 'id' === $orderby ? 'ID' : $orderby;
 	}
 	if ( ! empty( $post_type ) ) {
-		$args['post_type'] = be_dps_explode( $post_type );
+		$validated_post_types = array_intersect( be_dps_explode( $post_type ), get_post_types( array( 'public' => true ), 'names' ) );
+		if ( ! empty( $validated_post_types ) ) {
+			$args['post_type'] = array_values( $validated_post_types );
+		}
 	}
 	if ( ! empty( $posts_per_page ) ) {
 		$args['posts_per_page'] = $posts_per_page;
@@ -358,7 +364,15 @@ function be_display_posts_shortcode( $atts ) {
 	// Post Status.
 	$post_status = be_dps_explode( $post_status );
 	$validated   = array();
-	$available   = get_post_stati();
+	$available   = get_post_stati( array( 'public' => true ) );
+	// Allow 'private' alongside public statuses for logged-in users:
+	// WP_Query's perm=readable restricts 'private' to the viewer's own
+	// posts / users with the read_private cap, so it is safe; every other
+	// non-public status is dropped. Logged-out visitors are excluded too,
+	// since core's post_author = 0 restriction would match authorless posts.
+	if ( is_user_logged_in() ) {
+		$available[] = 'private';
+	}
 	foreach ( $post_status as $unvalidated ) {
 		if ( in_array( $unvalidated, $available, true ) ) {
 			$validated[] = $unvalidated;
@@ -368,7 +382,9 @@ function be_display_posts_shortcode( $atts ) {
 		$args['post_status'] = $validated;
 	}
 
-	// If taxonomy attributes, create a taxonomy query.
+	// If taxonomy attributes, create a taxonomy query. The main clause is
+	// only added for public taxonomies, but the block still runs so valid
+	// repeated taxonomy_n queries are not suppressed by a non-public main one.
 	if ( ! empty( $taxonomy ) && ! empty( $tax_term ) ) {
 
 		if ( 'current' === $tax_term ) {
@@ -389,16 +405,18 @@ function be_display_posts_shortcode( $atts ) {
 		}
 
 		$tax_args = array(
-			'tax_query' => array( // phpcs:ignore WordPress.VIP.SlowDBQuery.slow_db_query_tax_query
-				array(
-					'taxonomy'         => $taxonomy,
-					'field'            => 'slug',
-					'terms'            => $tax_term,
-					'operator'         => $tax_operator,
-					'include_children' => $tax_include_children,
-				),
-			),
+			'tax_query' => array(), // phpcs:ignore WordPress.VIP.SlowDBQuery.slow_db_query_tax_query
 		);
+
+		if ( in_array( $taxonomy, get_taxonomies( array( 'public' => true ) ), true ) ) {
+			$tax_args['tax_query'][] = array(
+				'taxonomy'         => $taxonomy,
+				'field'            => 'slug',
+				'terms'            => $tax_term,
+				'operator'         => $tax_operator,
+				'include_children' => $tax_include_children,
+			);
+		}
 
 		// Check for multiple taxonomy queries.
 		$count            = 2;
@@ -416,13 +434,15 @@ function be_display_posts_shortcode( $atts ) {
 			$tax_operator         = in_array( $tax_operator, array( 'IN', 'NOT IN', 'AND' ), true ) ? $tax_operator : 'IN';
 			$tax_include_children = isset( $original_atts[ 'tax_' . $count . '_include_children' ] ) ? filter_var( $atts[ 'tax_' . $count . '_include_children' ], FILTER_VALIDATE_BOOLEAN ) : true;
 
-			$tax_args['tax_query'][] = array(
-				'taxonomy'         => $taxonomy,
-				'field'            => 'slug',
-				'terms'            => $terms,
-				'operator'         => $tax_operator,
-				'include_children' => $tax_include_children,
-			);
+			if ( in_array( $taxonomy, get_taxonomies( array( 'public' => true ) ), true ) ) {
+				$tax_args['tax_query'][] = array(
+					'taxonomy'         => $taxonomy,
+					'field'            => 'slug',
+					'terms'            => $terms,
+					'operator'         => $tax_operator,
+					'include_children' => $tax_include_children,
+				);
+			}
 
 			$count++;
 
@@ -436,7 +456,9 @@ function be_display_posts_shortcode( $atts ) {
 			$args['tax_query']['relation'] = $tax_relation;
 		endif;
 
-		$args = array_merge_recursive( $args, $tax_args );
+		if ( ! empty( $tax_args['tax_query'] ) ) {
+			$args = array_merge_recursive( $args, $tax_args );
+		}
 	}
 
 	// If post parent attribute, set up parent.
