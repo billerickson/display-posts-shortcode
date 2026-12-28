@@ -550,10 +550,20 @@ function be_display_posts_shortcode( $atts ) {
 
 		}
 
-		if ( $include_date ) {
-			$date = 'relative' === $date_format ? be_dps_relative_date( get_the_date( 'U' ) ) : get_the_date( $date_format );
+		if ( 'relative' === $date_format && ( $include_date || $include_date_modified ) ) {
+			// Use the stored GMT time so human_time_diff() compares two Unix timestamps.
+			$timestamp = $include_date ? get_post_time( 'U', true ) : get_post_modified_time( 'U', true );
+			if ( false === $timestamp && function_exists( 'get_post_timestamp' ) ) {
+				// Some imported posts only have a local date.
+				$timestamp = get_post_timestamp( $post, $include_date ? 'date' : 'modified' );
+			}
+			if ( false !== $timestamp ) {
+				$date = be_dps_relative_date( $timestamp );
+			}
+		} elseif ( $include_date ) {
+			$date = get_the_date( $date_format );
 		} elseif ( $include_date_modified ) {
-			$date = 'relative' === $date_format ? be_dps_relative_date( get_the_modified_time( 'U' ) ) : get_the_modified_date( $date_format );
+			$date = get_the_modified_date( $date_format );
 		}
 		if ( ! empty( $date ) ) {
 			$date = ' <span class="date">' . $date . '</span>';
@@ -856,7 +866,7 @@ function be_dps_explode( $string = '' ) {
 }
 
 /**
- * Get a relative data with "ago" suffix.
+ * Get a relative date with "ago" suffix.
  *
  * @param int $date Unix timestamp.
  * @return string Human readable time difference.
