@@ -472,6 +472,21 @@ function be_display_posts_shortcode( $atts ) {
 	 */
 	global $dps_listing;
 	$dps_listing = new WP_Query( apply_filters( 'display_posts_shortcode_args', $args, $original_atts ) );
+
+	/**
+	 * Filter the query results before the shortcode checks for posts.
+	 *
+	 * Callbacks must return a WP_Query object. If adding or removing posts,
+	 * reindex the posts array and update post_count. Pagination totals
+	 * (found_posts and max_num_pages) are not recalculated automatically.
+	 *
+	 * @since 3.2.0
+	 *
+	 * @param WP_Query $dps_listing   Query object for the posts listing.
+	 * @param array    $original_atts Original attributes passed to the shortcode.
+	 */
+	$dps_listing = apply_filters( 'display_posts_shortcode_query_results', $dps_listing, $original_atts );
+
 	if ( ! $dps_listing->have_posts() ) {
 		/**
 		 * Filter content to display if no posts match the current query.
