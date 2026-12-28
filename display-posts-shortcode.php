@@ -7,6 +7,8 @@
  * Author: Bill Erickson
  * Author URI: https://www.billerickson.net
  * Text Domain: display-posts
+ * License: GPLv2 only
+ * License URI: https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
  *
  * This program is free software; you can redistribute it and/or modify it under the terms of the GNU
  * General Public License version 2, as published by the Free Software Foundation.  You may NOT assume
@@ -20,7 +22,7 @@
  * @author Bill Erickson <bill@billerickson.net>
  * @copyright Copyright (c) 2011, Bill Erickson
  * @link https://displayposts.com
- * @license http://www.gnu.org/licenses/old-licenses/gpl-2.0.html
+ * @license https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
  */
 
 add_shortcode( 'display-posts', 'be_display_posts_shortcode' );

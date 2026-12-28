@@ -4,6 +4,8 @@ Tags: shortcode, pages, posts, page, query, display, list
 Requires at least: 3.0
 Tested up to: 7.2
 Stable tag: 3.1.3
+License: GPLv2 only
+License URI: https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
 
 Add a listing of content on your website using a simple shortcode. Filter the results by category, author, and more.
 

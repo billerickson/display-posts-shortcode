@@ -9,6 +9,7 @@ All notable changes to this project will be documented in this file, formatted v
 - Add `display_posts_shortcode_query_results` to filter the query results before displaying posts, props @turbodb, see #249
 
 #### Fixed
+- Align the license file and both readmes with the plugin's GPLv2-only notice, see #240
 - Correct relative publication and modification dates on sites outside UTC, see #233
 - Stop leaking excerpts of password-protected posts when `excerpt_length`, `excerpt_more`, or `excerpt_more_link` is set, by falling back to `get_the_excerpt()` which returns the protected-post notice, props Restu Zuhur
 - Restrict `post_status` to public statuses plus `private` (restricted by core via `perm=readable`), `post_type` to public post types, and taxonomy/`tax_term` queries and `category_display` to public taxonomies, preventing disclosure of unpublished or internal content

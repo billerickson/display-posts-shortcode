@@ -5,8 +5,8 @@
 **Requires at least:** 3.0<br>
 **Tested up to:** 7.2<br>
 **Stable tag:** 3.1.3<br>
-**License:** GPLv2 or later<br>
-**License URI:** http://www.gnu.org/licenses/gpl-2.0.html
+**License:** GPLv2 only<br>
+**License URI:** https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
 
 ## Description
 
