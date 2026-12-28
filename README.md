@@ -4,7 +4,7 @@
 **Tags:** shortcode, pages, posts, page, query, display, list<br>
 **Requires at least:** 3.0<br>
 **Tested up to:** 7.2<br>
-**Stable tag:** 3.1.3<br>
+**Stable tag:** 3.2.0<br>
 **License:** GPLv2 only<br>
 **License URI:** https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
 

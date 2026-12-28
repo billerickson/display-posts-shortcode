@@ -1,7 +1,7 @@
 # Change Log
 All notable changes to this project will be documented in this file, formatted via [this recommendation](http://keepachangelog.com/).
 
-### [Unreleased]
+### [3.2.0]
 #### Added
 - Exclude posts by category ID with `category__not_in="12, 34"`, see #248
 - Allow a comma-separated list of authors with `author_id="2, 5"`, see #217

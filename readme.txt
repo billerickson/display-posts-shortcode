@@ -3,7 +3,7 @@ Contributors: billerickson
 Tags: shortcode, pages, posts, page, query, display, list
 Requires at least: 3.0
 Tested up to: 7.2
-Stable tag: 3.1.3
+Stable tag: 3.2.0
 License: GPLv2 only
 License URI: https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
 
@@ -95,6 +95,17 @@ Here are [tutorials for popular event calendar plugins](https://displayposts.com
 
 
 == Changelog ==
+
+**Version 3.2.0**
+* Added category exclusions with `category__not_in="12, 34"` and multiple authors with `author_id="2, 5"`.
+* Added support for multiple sort fields with a shared direction, such as `orderby="menu_order title" order="ASC"`.
+* Added the `display_posts_shortcode_query_results` filter to customize query results before the listing is rendered.
+* Fixed relative publication and modification dates on sites outside UTC.
+* Fixed custom excerpts for password-protected posts so they respect password protection.
+* Limited shortcode queries to public post types and taxonomies, public statuses, and private posts the viewer can read.
+* Removed the unused survey notice and its AJAX handler.
+* Updated the license file and readmes to match the plugin's GPLv2-only notice.
+* Tested with WordPress 7.2.
 
 **Version 3.1.3**
 * Fixed `orderby="ID"` falling back to publication-date ordering after sanitization. Both `ID` and `id` now sort by post ID.
