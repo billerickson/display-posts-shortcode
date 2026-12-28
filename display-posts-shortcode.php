@@ -58,6 +58,7 @@ function be_display_posts_shortcode( $atts ) {
 			'author'                => '',
 			'author_id'             => '',
 			'category'              => '',
+			'category__not_in'      => '',
 			'category_display'      => '',
 			'category_id'           => false,
 			'category_label'        => 'Posted in: ',
@@ -124,6 +125,7 @@ function be_display_posts_shortcode( $atts ) {
 	$author                = sanitize_text_field( $atts['author'] );
 	$author_id             = $atts['author_id']; // Parsed below as a single ID or a list.
 	$category              = sanitize_text_field( $atts['category'] );
+	$category__not_in      = be_dps_parse_ids( $atts['category__not_in'] );
 	$category_display      = 'true' === $atts['category_display'] ? 'category' : sanitize_text_field( $atts['category_display'] );
 	if ( $category_display && ! in_array( $category_display, get_taxonomies( array( 'public' => true ) ), true ) ) {
 		$category_display = false;
@@ -198,6 +200,11 @@ function be_display_posts_shortcode( $atts ) {
 	}
 	if ( ! empty( $category ) ) {
 		$args['category_name'] = $category;
+	}
+	if ( ! empty( $category__not_in ) ) {
+		// Prevent WP_Query from prepending sticky posts in excluded categories.
+		$args['category__not_in']    = $category__not_in;
+		$args['ignore_sticky_posts'] = true;
 	}
 	if ( ! empty( $order ) ) {
 		$args['order'] = $order;

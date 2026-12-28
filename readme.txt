@@ -19,11 +19,17 @@ To only show posts within a certain category, use the category parameter:
 
 `[display-posts category="news"]`
 
+To exclude posts assigned to specific categories, list their positive IDs. Include child category IDs separately. Invalid entries are ignored. If no IDs are valid, no categories are excluded.
+
+`[display-posts category__not_in="12, 34"]`
+
 **Filter by Author**
 
 Use a single author ID or separate multiple positive IDs with commas to list posts by any of those authors. To exclude one author, use a single negative ID. Lists ignore invalid entries and apply no author filter if none are valid.
 
 `[display-posts author_id="2, 5"]`
+
+When you use a list of author IDs or `category__not_in`, sticky posts must match the filters and appear in the regular sort order.
 
 **Display as Post Grid**
 
