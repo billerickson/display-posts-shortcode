@@ -4,6 +4,7 @@ All notable changes to this project will be documented in this file, formatted v
 ### [Unreleased]
 #### Fixed
 - Stop leaking excerpts of password-protected posts when `excerpt_length`, `excerpt_more`, or `excerpt_more_link` is set, by falling back to `get_the_excerpt()` which returns the protected-post notice, props Restu Zuhur
+- Require a super admin or `manage_options` capability and a valid nonce to dismiss the manual-update admin notice via AJAX, preventing low-privileged users from dismissing it site-wide, props Restu Zuhur
 
 ### [3.1.3]
 #### Fixed
