@@ -122,7 +122,7 @@ function be_display_posts_shortcode( $atts ) {
 	}
 
 	$author                = sanitize_text_field( $atts['author'] );
-	$author_id             = (int) $atts['author_id'];
+	$author_id             = $atts['author_id']; // Parsed below as a single ID or a list.
 	$category              = sanitize_text_field( $atts['category'] );
 	$category_display      = 'true' === $atts['category_display'] ? 'category' : sanitize_text_field( $atts['category_display'] );
 	if ( $category_display && ! in_array( $category_display, get_taxonomies( array( 'public' => true ) ), true ) ) {
@@ -359,8 +359,16 @@ function be_display_posts_shortcode( $atts ) {
 		} else {
 			$args['author_name'] = $author;
 		}
-	} elseif ( ! empty( $author_id ) ) {
-		$args['author'] = $author_id;
+	} elseif ( false !== strpos( $author_id, ',' ) ) {
+		$author_ids = be_dps_parse_ids( $author_id );
+		if ( ! empty( $author_ids ) ) {
+			// Prevent WP_Query from prepending sticky posts by other authors.
+			$args['author__in']          = $author_ids;
+			$args['ignore_sticky_posts'] = true;
+		}
+	} elseif ( (int) $author_id ) {
+		// Preserve the single-author query, including negative IDs for exclusions.
+		$args['author'] = (int) $author_id;
 	}
 
 	// Offset.
@@ -870,6 +878,23 @@ function be_display_posts_off( $out, $pairs, $atts ) {
 function be_dps_explode( $string = '' ) {
 	$string = str_replace( ', ', ',', $string );
 	return explode( ',', $string );
+}
+
+/**
+ * Parse a comma-separated list of positive IDs.
+ *
+ * @param string $value Shortcode attribute.
+ * @return int[] Unique IDs.
+ */
+function be_dps_parse_ids( $value ) {
+	$ids = array();
+	foreach ( be_dps_explode( $value ) as $item ) {
+		$item = trim( $item );
+		if ( preg_match( '/^[0-9]+$/', $item ) && (int) $item > 0 ) {
+			$ids[] = (int) $item;
+		}
+	}
+	return array_values( array_unique( $ids ) );
 }
 
 /**

@@ -3,6 +3,7 @@ All notable changes to this project will be documented in this file, formatted v
 
 ### [Unreleased]
 #### Added
+- Allow a comma-separated list of authors with `author_id="2, 5"`, see #217
 - Support multiple space-separated sort fields with a shared direction, e.g. `orderby="menu_order title" order="ASC"`, see #232
 - Add `display_posts_shortcode_query_results` to filter the query results before displaying posts, props @turbodb, see #249
 

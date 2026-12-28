@@ -19,6 +19,12 @@ To only show posts within a certain category, use the category parameter:
 
 `[display-posts category="news"]`
 
+**Filter by Author**
+
+Use a single author ID or separate multiple positive IDs with commas to list posts by any of those authors. To exclude one author, use a single negative ID. Lists ignore invalid entries and apply no author filter if none are valid.
+
+`[display-posts author_id="2, 5"]`
+
 **Display as Post Grid**
 
 You can create a great looking, column-based grid of posts with a bit of styling. [Here's how!](https://displayposts.com/2019/01/04/post-grid-styling/)
