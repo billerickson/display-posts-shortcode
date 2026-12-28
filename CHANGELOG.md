@@ -1,6 +1,10 @@
 # Change Log
 All notable changes to this project will be documented in this file, formatted via [this recommendation](http://keepachangelog.com/).
 
+### [Unreleased]
+#### Fixed
+- Stop leaking excerpts of password-protected posts when `excerpt_length`, `excerpt_more`, or `excerpt_more_link` is set, by falling back to `get_the_excerpt()` which returns the protected-post notice, props Restu Zuhur
+
 ### [3.1.3]
 #### Fixed
 - Normalize sanitized `orderby="ID"` to the uppercase `ID` required by WordPress, fixing unintended publication-date ordering. Both `ID` and `id` now sort by post ID.

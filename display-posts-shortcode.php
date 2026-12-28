@@ -538,7 +538,7 @@ function be_display_posts_shortcode( $atts ) {
 		if ( $include_excerpt ) {
 
 			// Custom build excerpt based on shortcode parameters.
-			if ( $excerpt_length || $excerpt_more || $excerpt_more_link ) {
+			if ( ( $excerpt_length || $excerpt_more || $excerpt_more_link ) && ! post_password_required( $post ) ) {
 
 				$length = $excerpt_length ? $excerpt_length : apply_filters( 'excerpt_length', 55 );
 				$more   = $excerpt_more ? $excerpt_more : apply_filters( 'excerpt_more', '' );
