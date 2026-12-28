@@ -161,7 +161,7 @@ function be_display_posts_shortcode( $atts ) {
 	$no_posts_message      = sanitize_text_field( $atts['no_posts_message'] );
 	$offset                = (int) $atts['offset'];
 	$order                 = sanitize_key( $atts['order'] );
-	$orderby               = sanitize_key( $atts['orderby'] );
+	$orderby               = preg_split( '/\s+/', $atts['orderby'], -1, PREG_SPLIT_NO_EMPTY );
 	$post_parent           = $atts['post_parent']; // Validated later, after check for 'current'.
 	$post_parent__in       = $atts['post_parent__in'];
 	$post_parent__not_in   = $atts['post_parent__not_in'];
@@ -202,9 +202,16 @@ function be_display_posts_shortcode( $atts ) {
 	if ( ! empty( $order ) ) {
 		$args['order'] = $order;
 	}
-	if ( ! empty( $orderby ) ) {
+	$orderby_fields = array();
+	foreach ( $orderby as $field ) {
+		$field = sanitize_key( $field );
 		// WP_Query requires uppercase ID, but sanitize_key() lowercases it.
-		$args['orderby'] = 'id' === $orderby ? 'ID' : $orderby;
+		if ( ! empty( $field ) ) {
+			$orderby_fields[] = 'id' === $field ? 'ID' : $field;
+		}
+	}
+	if ( ! empty( $orderby_fields ) ) {
+		$args['orderby'] = implode( ' ', $orderby_fields );
 	}
 	if ( ! empty( $post_type ) ) {
 		$validated_post_types = array_intersect( be_dps_explode( $post_type ), get_post_types( array( 'public' => true ), 'names' ) );

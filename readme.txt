@@ -40,6 +40,10 @@ You can use any image size added by WordPress (thumbnail, medium, medium_large, 
 **Sort the list however you like**
 By default the listing will list the newest content first, but you can order by title, menu order, relevance, content type, metadata, and more.
 
+Separate fields with spaces to break ties. The `order` parameter applies to all fields. For example, list pages by menu order and then alphabetically by title:
+
+`[display-posts post_type="page" orderby="menu_order title" order="ASC"]`
+
 **List upcoming events**
 You can easily list upcoming events from any event calendar. Each plugin will require slightly different code.
 
